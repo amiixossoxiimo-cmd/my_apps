@@ -1,0 +1,11 @@
+FROM python:3.9-slim
+
+# Install Flask AND the Datadog Tracer
+RUN pip install flask ddtrace
+
+WORKDIR /app
+COPY app.py .
+
+# We use 'ddtrace-run' to wrap the app.
+# This automatically instruments Python AND SQLite.
+CMD ["ddtrace-run", "python", "app.py"]
